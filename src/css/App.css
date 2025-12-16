@@ -1,0 +1,67 @@
+
+@import url('/src/fonts/BebasNeue/Fonts/WEB/css/bebas-neue.css');
+
+
+:root {
+  --bg-white: rgba(238, 236, 236, 1);
+  --bg-dark: #020c1b;
+  --bg-gray: #252731;
+  --text-primary: #ffffff;
+  --text-secondary: #9ca3af; /* gray-400 */
+  --text-muted: #6b7280; /* gray-500 */
+  --accent: #8B5E3C;
+  --accent-hover: #A06D45;
+  --border-color: rgba(55, 65, 81, 0.5); /* gray-700/50 */
+  --card-border: #1f2937; /* gray-800 */
+  --card-bg: #111827; /* gray-900 */
+}
+
+#root {
+  height: 100%; /* Ensure #root takes full height of its parent (body) */
+}
+
+body, html {
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    height: 100%; /* Ensure html and body take full height of the viewport */
+}
+
+*{
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+button {
+  all: unset;
+}
+.section{
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.content {
+  height: 200vh;
+  font-size: 120px;
+}
+
+
+.marquee-box { will-change: transform; animation: marquee 10s linear infinite;
+}
+
+
+.test-hero{
+animation: hero-enter ease-out 0.7s 3.1s;
+
+}
+
+@keyframes marquee {
+  from { transform: translateZ(0) }
+  to { transform: translate3d(-100%, 0, 0) }
+}
+
+@keyframes hero-enter {
+  from { transform: translateY(-10%); }
+  to { transform: translateY(0%) }
+}

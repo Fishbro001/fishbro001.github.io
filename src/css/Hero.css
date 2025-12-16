@@ -1,0 +1,224 @@
+
+
+.hero-section {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    background-color: var(--bg-white);
+    font-family: BebasNeue-Regular, sans-serif;
+    font-weight: 100;
+    overflow: hidden; 
+    position:relative;
+}
+.hero-col {
+    flex-direction: column;
+    align-items: flex-start;
+    flex-grow: 1;
+    flex-basis: 0;
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+}
+.hero-col2 {
+    flex-direction: column;
+    align-items: flex-end; 
+    flex-grow: 1;
+    flex-basis: 0;
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+}
+
+
+
+/* --- 3. RESPONSIVE TYPOGRAPHY (The Core Changes) --- */
+
+.hero-h1 {
+    /* Scalable: Min 32px, scales with 5vw, Max 80px */
+    font-size: clamp(32px, 5vw, 80px); 
+    font-weight: 100;
+    line-height: 1;
+    width: fit-content;
+}
+
+.hero-desc {
+    /* Scalable: Min 24px, scales with 4vw, Max 64px */
+    font-size: clamp(24px, 4vw, 64px); 
+    font-weight: 100;
+    line-height: normal;
+    color: rgba(107, 107, 107, 1);
+}
+
+.hero-p1 {
+    /* Scalable: Min 48px, scales with 8vw, Max 128px */
+    font-size: clamp(48px, 7vw, 128px); 
+    font-weight: 100;
+    line-height: 1;
+}
+
+
+
+.hero-text-wrap,
+.hero-text-wrap2 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* vertically center the text group */
+    height: 100%;
+    gap: 0.5rem;
+}
+.hero-text-wrap2{
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+.hero-profile {
+    width: auto;
+    height: 140vh; 
+    position: relative;
+    bottom: -0%;
+    left: -1%;
+}
+.hero-profile.comeInUp {
+    animation: comeInUp 0.5s ease-in-out forwards 3s,
+               bounce 5s ease-in-out infinite 4s;
+}
+.hero-profile-wrap, .hero-action-wrap {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+    width: 100%;
+}
+.hero-action-wrap {
+    bottom: 0%;
+    padding-bottom: 20px;
+    align-items: center;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+.hero-btn {
+    height: 88px;
+    width: auto;
+    bottom: -0%;
+    animation: buttonBlink 3s ease-in-out infinite;
+}
+.hero-btn-desc {
+    font-size: clamp(18px, 1.5vw, 24px); 
+    line-height: normal;
+    font-weight: 100;
+}
+.hero-icon {
+    height: 100%;
+    object-fit: contain;
+    fill: none;
+    stroke-width: 5px;
+    color: white;
+}
+.hero-btn svg .cls-1 {
+    stroke: currentColor !important; 
+    fill: none;
+}
+.hero-btn {
+    color: white; 
+}
+.hero-btn:hover {
+    cursor: pointer;
+    opacity: 0.8;
+    animation:none;
+    .hero-icon {
+        stroke-width: 10px;;
+    }
+    
+}
+.hero-btn:active {
+    opacity: 0.4;
+}
+.hero-btn-desc {
+    color:white;
+}
+
+.hero-h1.typewriter {
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 3px solid;
+    animation: typewriter 2.5s linear forwards,
+               blink 0.75s step-end infinite;
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+.hidden {
+    visibility: hidden;
+}
+.invisible-spacer {
+    visibility: hidden;
+    pointer-events: none;
+    user-select: none;
+    margin: 0; 
+    white-space: nowrap; 
+    border-right: 3px solid transparent;
+}
+
+@keyframes typewriter {
+    0% {
+        width: 0;
+    }
+    5% {
+        width: 2ch;
+    }
+    50% {
+        width: 2ch;
+    }
+    90%
+    {
+        width: 100%
+    }
+    100% {
+        border-right: none;
+    }
+}
+@keyframes blink {
+    from, to { border-color: transparent }
+    50% { border-color: black } /* Color of the cursor */
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes comeInUp {
+    from {
+        transform: translateY(2%);
+    }
+    to {
+        transform: translateY(0%);
+    }
+}
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0%);
+    }
+    50% {
+        transform: translateY(-0.5%);
+    }
+}
+@keyframes buttonBlink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.3;
+    }
+}
+
